@@ -1,0 +1,18 @@
+name: Failing Step Demo
+
+on: workflow_dispatch
+
+jobs:
+  debug-failure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Passes first
+        run: echo "This step succeeds"
+
+      - name: Fails on purpose
+        run: |
+          echo "About to fail..."
+          exit 1
+
+      - name: Never reached
+        run: echo "You should not see this"

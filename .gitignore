@@ -1,0 +1,27 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.actdebug-spike/
+.stepact-spike/
+.pipelinepad-spike/
+dist/
+extensions/vscode/*.vsix
+.vscode-test/
+*.vsix
+
+# Local Grok agent workflow — internal, machine-specific (not shipped)
+AGENTS.md
+.grok/
+scripts/export-grok-session.js
+scripts/export-grok-session.sh
+docs/session-archive/
+docs/session-flushes/
+docs/SESSION.md
+
+# Local-only private notes (ops, incidents) — never shipped
+*.local.md
+
+# Cloudflare origin TLS (never commit)
+origin.pem
+origin.key

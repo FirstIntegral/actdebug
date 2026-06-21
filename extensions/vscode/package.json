@@ -1,0 +1,84 @@
+{
+  "name": "actdebug",
+  "displayName": "ActDebug",
+  "description": "Step-debug GitHub Actions locally via the ActDebug server (built on nektos/act)",
+  "version": "0.1.0",
+  "publisher": "actdebug",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Debuggers"
+  ],
+  "keywords": [
+    "github actions",
+    "act",
+    "ci",
+    "debugger",
+    "nektos"
+  ],
+  "activationEvents": [
+    "onCommand:actdebug.openWebUI",
+    "onCommand:actdebug.checkServer",
+    "onCommand:actdebug.debugWorkflow",
+    "onCommand:actdebug.step",
+    "onCommand:actdebug.runUntilPause",
+    "onCommand:actdebug.inspect",
+    "onCommand:actdebug.resume"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "actdebug.openWebUI",
+        "title": "ActDebug: Open Web UI"
+      },
+      {
+        "command": "actdebug.checkServer",
+        "title": "ActDebug: Check Server"
+      },
+      {
+        "command": "actdebug.debugWorkflow",
+        "title": "ActDebug: Start Debugging Workflow"
+      },
+      {
+        "command": "actdebug.step",
+        "title": "ActDebug: Step"
+      },
+      {
+        "command": "actdebug.runUntilPause",
+        "title": "ActDebug: Run Until Pause"
+      },
+      {
+        "command": "actdebug.inspect",
+        "title": "ActDebug: Inspect State"
+      },
+      {
+        "command": "actdebug.resume",
+        "title": "ActDebug: Resume"
+      }
+    ],
+    "configuration": {
+      "title": "ActDebug",
+      "properties": {
+        "actdebug.serverUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:3847",
+          "description": "ActDebug local server URL (must stay on localhost for privacy)."
+        },
+        "actdebug.autoOpenWebUI": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the web UI in a browser when starting a debug session."
+        },
+        "actdebug.apiToken": {
+          "type": "string",
+          "default": "",
+          "description": "API token when server uses ACTDEBUG_TOKEN"
+        }
+      }
+    }
+  }
+}

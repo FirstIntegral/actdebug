@@ -1,0 +1,27 @@
+name: Multi-Job Demo
+
+on: [push, workflow_dispatch]
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare
+        run: echo "setup-complete" > /tmp/setup.flag
+
+  build:
+    runs-on: ubuntu-latest
+    needs: setup
+    steps:
+      - name: Compile
+        run: |
+          echo "Compiling..."
+          echo "done" > /tmp/build.flag
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy staging
+        run: echo "Deployed to staging (simulated)"

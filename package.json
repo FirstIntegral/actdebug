@@ -1,0 +1,46 @@
+{
+  "name": "actdebug",
+  "version": "0.4.0",
+  "description": "Local debugger for GitHub Actions workflows via act — privacy-first",
+  "homepage": "https://actdebug.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FirstIntegral/actdebug.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FirstIntegral/actdebug/issues"
+  },
+  "main": "server.js",
+  "bin": {
+    "actdebug": "./bin/actdebug.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test/run.js && node test/security-audit.js",
+    "security-audit": "node test/security-audit.js",
+    "security-gate": "npm test",
+    "demo": "node test/demo-cli.js",
+    "spike": "node test/act-spike.js",
+    "install-deps": "node scripts/install-deps.js",
+    "setup-docker": "bash scripts/setup-docker.sh",
+    "setup-docker-gui": "bash scripts/setup-docker-gui.sh",
+    "extension:package": "cd extensions/vscode && npx --yes @vscode/vsce package"
+  },
+  "keywords": [
+    "github-actions",
+    "act",
+    "nektos",
+    "ci",
+    "debugger",
+    "devops",
+    "local",
+    "privacy",
+    "companion"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "js-yaml": "^4.1.0"
+  }
+}

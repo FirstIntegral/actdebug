@@ -1,0 +1,45 @@
+name: Demo App CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  APP_NAME: demo-app
+  NODE_ENV: test
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (simulated)
+        uses: actions/checkout@v4
+
+      - name: Show project info
+        run: |
+          echo "=== Demo repo debug session ==="
+          echo "App: $APP_NAME"
+          echo "Workspace: $GITHUB_WORKSPACE"
+          ls -la scripts/
+
+      - name: Run unit tests
+        working-directory: scripts
+        run: ./run-tests.sh
+
+      - name: Build release artifact
+        run: |
+          mkdir -p dist
+          cp scripts/version.txt dist/
+          echo "build-ok" >> dist/status.txt
+          cat dist/status.txt
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Run linter
+        working-directory: scripts
+        run: ./lint.sh

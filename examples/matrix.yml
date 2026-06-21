@@ -1,0 +1,28 @@
+name: Matrix build
+
+on: [push]
+
+jobs:
+  build:
+    name: Build matrix
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['18', '20']
+        flavor: [stable, canary]
+      fail-fast: false
+    steps:
+      - name: Show matrix leg
+        run: |
+          echo "node=$NODE_VER flavor=$FLAVOR"
+        env:
+          NODE_VER: ${{ matrix.node }}
+          FLAVOR: ${{ matrix.flavor }}
+
+      - name: Fake test
+        if: ${{ matrix.flavor == 'stable' }}
+        run: echo "stable tests for node ${{ matrix.node }}"
+
+      - name: Canary check
+        if: ${{ matrix.flavor == 'canary' }}
+        run: echo "canary pipeline for node ${{ matrix.node }}"

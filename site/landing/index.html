@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ActDebug — step-debug GitHub Actions locally. A companion debugger for nektos/act with breakpoints, step-through, container inspect, and expression re-eval. Nothing leaves your machine." />
+  <meta name="keywords" content="github actions, debug github actions, act, nektos act, ci debugger, local ci, workflow debugger, breakpoints, devops" />
+  <title>ActDebug — Debug GitHub Actions locally</title>
+  <link rel="canonical" href="https://actdebug.com/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0b0d12" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ActDebug" />
+  <meta property="og:title" content="ActDebug — Debug GitHub Actions locally" />
+  <meta property="og:description" content="Step-debug GitHub Actions on your machine — breakpoints, step-through, container inspect, expression re-eval. Companion to nektos/act. Nothing leaves your computer." />
+  <meta property="og:url" content="https://actdebug.com/" />
+  <meta property="og:image" content="https://actdebug.com/og.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ActDebug — Debug GitHub Actions locally" />
+  <meta name="twitter:description" content="Step-debug GitHub Actions on your machine. Companion debugger for nektos/act. Privacy-first, runs loopback-only." />
+  <meta name="twitter:image" content="https://actdebug.com/og.png" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ActDebug",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, macOS, Windows",
+    "description": "Local step-debugger for GitHub Actions workflows — a companion to nektos/act with breakpoints, step-through execution, container inspection, and expression re-evaluation. Privacy-first; nothing leaves your machine.",
+    "url": "https://actdebug.com",
+    "downloadUrl": "https://github.com/FirstIntegral/actdebug",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "sameAs": ["https://github.com/FirstIntegral/actdebug"]
+  }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="brand">
+          <img class="logo" src="logo.svg" width="48" height="48" alt="" />
+          <div>
+            <p class="eyebrow">Local · Private · Open source</p>
+            <h1>ActDebug</h1>
+            <p class="tagline">Step-debug GitHub Actions on your machine — nothing leaves your computer.</p>
+          </div>
+        </div>
+        <p class="lede">
+          ActDebug is a <strong>companion debugger</strong> for
+          <a href="https://github.com/nektos/act" rel="noopener">nektos/act</a>.
+          Breakpoints, step-through, container inspect, matrix legs, expression re-eval — without forking act.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/FirstIntegral/actdebug" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid">
+        <article class="card">
+          <h2>Breakpoints &amp; step</h2>
+          <p>Pause at any step, run one line at a time, or run until the next breakpoint.</p>
+        </article>
+        <article class="card">
+          <h2>Inspect at pause</h2>
+          <p>Peek inside the act container: workspace files, env, and workflow state while execution is frozen.</p>
+        </article>
+        <article class="card">
+          <h2>Matrix legs</h2>
+          <p>Pick which matrix combination to debug instead of running the full Cartesian product blindly.</p>
+        </article>
+        <article class="card">
+          <h2>Expression re-eval</h2>
+          <p>Re-run <code>${{ github.ref == 'refs/heads/main' }}</code> and other workflow expressions at breakpoints to see why a condition failed.</p>
+        </article>
+      </section>
+
+      <section class="stack">
+        <h2>How it fits together</h2>
+        <div class="stack-table" role="table">
+          <div class="stack-row head" role="row">
+            <span role="columnheader">Tool</span>
+            <span role="columnheader">Role</span>
+          </div>
+          <div class="stack-row" role="row">
+            <span role="cell"><a href="https://github.com/nektos/act" rel="noopener">act</a></span>
+            <span role="cell">Run GHA workflows locally in Docker</span>
+          </div>
+          <div class="stack-row" role="row">
+            <span role="cell"><strong>ActDebug</strong></span>
+            <span role="cell">Debug those runs — UI, API, VS Code extension</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="install">
+        <h2>Quick start</h2>
+        <pre><code>git clone git@github.com:FirstIntegral/actdebug.git
+cd actdebug
+npm install && npm run install-deps
+npm start</code></pre>
+        <p class="hint">Opens <code>http://127.0.0.1:3847</code> — loopback only by default. Requires Docker for full <code>uses:</code> fidelity.</p>
+      </section>
+
+      <section class="privacy">
+        <h2>Privacy-first</h2>
+        <ul>
+          <li>No accounts, telemetry, or cloud uploads</li>
+          <li>Third-party actions blocked unless you explicitly trust them</li>
+          <li>CSRF protection, path sandboxing, secrets redacted in API</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <a href="https://actdebug.com">actdebug.com</a>
+        · <a href="https://github.com/FirstIntegral/actdebug" rel="noopener">GitHub</a>
+        · MIT · Companion to <a href="https://github.com/nektos/act" rel="noopener">nektos/act</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ActDebug</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="logo" src="/logo.svg" width="40" height="40" alt="" />
+        <div>
+          <h1>ActDebug</h1>
+          <p>Debug GitHub Actions locally</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="chip engine" id="engineBadge" title="Execution engine">…</span>
+        <span class="chip status" id="sessionStatus">No session</span>
+      </div>
+    </header>
+
+    <div class="notice">
+      <span class="notice-dot"></span>
+      <span><strong>Private & local</strong> — nothing leaves your machine. <span id="healthHost" class="notice-meta"></span></span>
+    </div>
+
+    <div class="preflight-panel hidden" id="preflightPanel" role="status" aria-live="polite">
+      <h3>Preflight checks</h3>
+      <ul id="preflightList"></ul>
+    </div>
+
+    <details class="guide" open>
+      <summary>Quick start</summary>
+      <ol>
+        <li>Load the <strong>demo repo</strong> or an example</li>
+        <li>Click <strong>Start debugging</strong></li>
+        <li>Use <strong>Step</strong> or <strong>Run all</strong> — click ● to set breakpoints</li>
+      </ol>
+      <div class="guide-actions">
+        <button class="btn primary" id="loadDemoBtn" type="button">Demo repo</button>
+        <select id="exampleSelect" aria-label="Example workflow">
+          <option value="">Examples…</option>
+        </select>
+        <button class="btn" id="loadExampleBtn" type="button">Load</button>
+      </div>
+    </details>
+
+    <main class="workspace">
+      <section class="card yaml-card">
+        <div class="card-head">
+          <h2>Workflow</h2>
+          <button class="btn primary" id="parseBtn" type="button">Start debugging</button>
+        </div>
+        <textarea id="yamlInput" spellcheck="false" placeholder="Paste .github/workflows/*.yml…"></textarea>
+        <p class="hint" id="parseHint">Load the demo repo to begin.</p>
+        <div class="matrix-panel hidden" id="matrixPanel">
+          <h3>Matrix leg</h3>
+          <div id="matrixLegFields"></div>
+        </div>
+      </section>
+
+      <section class="card pipeline-card">
+        <div class="card-head">
+          <h2>Pipeline</h2>
+          <div class="btn-group">
+            <button class="btn sm" id="resetBtn" type="button" disabled>Reset</button>
+            <button class="btn sm" id="resumeBtn" type="button" disabled>Resume</button>
+            <button class="btn sm" id="inspectBtn" type="button" disabled>Inspect</button>
+            <button class="btn sm" id="stepBtn" type="button" disabled>Step</button>
+            <button class="btn sm primary" id="runBtn" type="button" disabled>Run all</button>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+          <span class="progress-text" id="progressLabel">0 / 0</span>
+        </div>
+        <div class="jobs" id="jobsList">
+          <p class="empty">Start debugging to see steps.</p>
+        </div>
+      </section>
+
+      <section class="card result-card">
+        <div class="run-hero idle" id="runHero">
+          <div class="run-hero-glow" id="runHeroGlow" aria-hidden="true"></div>
+          <div class="run-hero-orbit" aria-hidden="true">
+            <span class="run-hero-ring"></span>
+            <span class="run-hero-status" id="resultIcon">—</span>
+          </div>
+          <div class="run-hero-body">
+            <div class="run-hero-label" id="resultLabel">Standby</div>
+            <h3 class="run-hero-title" id="resultTitle">No step run yet</h3>
+            <p class="run-hero-sub" id="outputMeta">Hit Step or Run all — failures surface up top automatically.</p>
+            <div class="run-stats" id="runStats"></div>
+          </div>
+        </div>
+
+        <div class="error-digest hidden" id="errorDigest">
+          <div class="error-digest-icon" aria-hidden="true">!</div>
+          <div class="error-digest-content">
+            <div class="error-digest-title">What went wrong</div>
+            <ul class="error-digest-list" id="errorDigestList"></ul>
+          </div>
+        </div>
+
+        <div class="console">
+          <div class="console-chrome">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="console-title" id="consoleTitle">pipeline output</span>
+            <div class="console-tabs" id="consoleTabs">
+              <button class="console-tab active" type="button" data-tab="all">All</button>
+              <button class="console-tab" type="button" data-tab="stdout">Stdout</button>
+              <button class="console-tab" type="button" data-tab="stderr">Stderr</button>
+              <button class="console-tab" type="button" data-tab="errors">Errors</button>
+            </div>
+            <button class="btn text sm hidden" id="copyOutputBtn" type="button">Copy</button>
+          </div>
+          <div class="console-viewport" id="outputBox">
+            <div class="console-empty">
+              <span class="console-empty-icon">▸</span>
+              <p>Logs show up here with line numbers.<br>Failed lines jump into the digest above.</p>
+            </div>
+          </div>
+        </div>
+
+        <details class="sub-panel" id="statePanel">
+          <summary>Container state</summary>
+          <pre class="code-block" id="stateBox">—</pre>
+        </details>
+
+        <details class="sub-panel">
+          <summary>Expressions</summary>
+          <div class="expr-input-row">
+            <input id="exprInput" type="text" placeholder="${{ matrix.node }}" spellcheck="false" />
+            <button class="btn sm" id="evalBtn" type="button" disabled>Eval</button>
+          </div>
+          <pre class="code-block muted" id="exprBox">Pause at a breakpoint to auto-evaluate.</pre>
+        </details>
+
+        <div class="history-block">
+          <h3>History</h3>
+          <ul class="history-list" id="historyList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
