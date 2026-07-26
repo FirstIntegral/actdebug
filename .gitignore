@@ -10,14 +10,16 @@ extensions/vscode/*.vsix
 .vscode-test/
 *.vsix
 
-# Local Grok agent workflow — internal, machine-specific (not shipped)
+# Local AI agent workflow — internal, machine-specific (not shipped)
 AGENTS.md
+CLAUDE.md
+session_transcript.md
+session_compact.md
 .grok/
 scripts/export-grok-session.js
 scripts/export-grok-session.sh
 docs/session-archive/
 docs/session-flushes/
-docs/SESSION.md
 
 # Local-only private notes (ops, incidents) — never shipped
 *.local.md
