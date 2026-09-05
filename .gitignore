@@ -27,3 +27,6 @@ docs/session-flushes/
 # Cloudflare origin TLS (never commit)
 origin.pem
 origin.key
+# --- AI session files (merged 2026-07-26) ---
+claude_memory_import.md
+docs/SESSION.md
