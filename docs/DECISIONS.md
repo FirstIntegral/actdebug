@@ -16,6 +16,7 @@ Architecture and product decisions with **rationale**.
 | D012 | 2026-06-21 | actdebug.com live — static landing page | accepted |
 | D013 | 2026-06-21 | Security gate before push/deploy + cross-platform install-deps | accepted |
 | D014 | 2026-06-21 | Open-source the repo (public, MIT); agent tooling kept local | accepted |
+| D015 | 2026-09-14 | Cloudflare edge: TLS 1.2 min, Always HTTPS, HSTS 180d, security.txt | accepted |
 
 ## D002 — Final name: ActDebug
 
@@ -158,3 +159,13 @@ Architecture and product decisions with **rationale**.
 **Decision:** Make `FirstIntegral/actdebug` **public** under MIT. Supersedes D010. Local agent/session tooling is kept out of the repo (gitignored); concrete deploy infra (host/IP/SSH/paths) lives only in private ops notes.
 
 **Consequences:** Repo history reset to a clean snapshot; on-page SEO (meta, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`, OG image) added; GitHub description/homepage/topics set.
+
+## D015 — Cloudflare edge TLS/HSTS/security.txt
+
+**Status:** accepted | **Date:** 2026-09-14
+
+**Context:** Cloudflare Security Insights flagged missing dashboard security.txt, and the hashed Bing verify hostname (`6f805f0fb51b4eca0a000aecdd5bb542`) as unproxied / no TLS / no Always HTTPS.
+
+**Decision:** Zone **Always Use HTTPS**, **min TLS 1.2**, **HSTS** 180 days without includeSubDomains, Cloudflare **security.txt** (`mailto:brwsk@tuta.io`, expires 2027-09-14). Leave the Bing verify CNAME DNS-only.
+
+**Alternatives considered:** Proxy the Bing hostname (breaks `verify.bing.com` DCV). AI Labyrinth. Flexible SSL (worse).
