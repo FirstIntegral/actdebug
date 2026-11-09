@@ -169,3 +169,13 @@ Architecture and product decisions with **rationale**.
 **Decision:** Zone **Always Use HTTPS**, **min TLS 1.2**, **HSTS** 180 days without includeSubDomains, Cloudflare **security.txt** (`mailto:brwsk@tuta.io`, expires 2027-09-14). Leave the Bing verify CNAME DNS-only.
 
 **Alternatives considered:** Proxy the Bing hostname (breaks `verify.bing.com` DCV). AI Labyrinth. Flexible SSL (worse).
+
+## D016 — Cloudflare mail lockdown and DNSSEC
+
+**Status:** accepted | **Date:** 2026-11-09
+
+**Context:** The vuln-watch site audit found the apex spoofable (no SPF/DMARC; the domain sends no mail) and DNSSEC off.
+
+**Decision:** Zone apex TXT `v=spf1 -all` and `_dmarc` TXT `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s` (the domain sends no mail). **DNSSEC** on (Cloudflare Registrar publishes the DS record). Zone-only; nothing in this repo deploys it.
+
+**Alternatives considered:** A null MX (not needed with SPF -all). DMARC `p=none`.
