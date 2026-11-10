@@ -179,3 +179,13 @@ Architecture and product decisions with **rationale**.
 **Decision:** Zone apex TXT `v=spf1 -all` and `_dmarc` TXT `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s` (the domain sends no mail). **DNSSEC** on (Cloudflare Registrar publishes the DS record). Zone-only; nothing in this repo deploys it.
 
 **Alternatives considered:** A null MX (not needed with SPF -all). DMARC `p=none`.
+
+## D017 — Bump express, js-yaml, and transitive request parsers
+
+**Status:** accepted | **Date:** 2026-11-10
+
+**Context:** vuln-watch matched proxy-addr 2.0.7 (GHSA-jqcg-44mw-7w3h / CVE-2026-90711, critical 9.1), body-parser 1.20.5, qs 6.15.2, and js-yaml 4.2.0 in this lockfile.
+
+**Decision:** Bump direct deps to express ^4.22.3 and js-yaml ^4.3.2, then `npm update` so the lockfile takes proxy-addr 2.0.8, body-parser 1.20.9, and qs 6.16.2. Production and full `npm audit` are clean. osv-scanner found no issues. `npm test` (functional + security-audit) passed.
+
+**Alternatives considered:** npm overrides for the transitives (unnecessary; express 4.22.3 already allows the fixed ranges).
